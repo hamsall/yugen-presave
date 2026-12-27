@@ -18,22 +18,35 @@ import { chromium } from "playwright";
 const baseUrl = process.env.BASE_URL ?? "http://localhost:3000";
 const browser = await chromium.launch();
 
-const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
-await mobile.goto(baseUrl, { waitUntil: "networkidle" });
-await mobile.screenshot({ path: "scripts/out-mobile.png", fullPage: true });
+// Desktop, mobile, then a narrow-width sweep: 320 is the smallest common
+// phone viewport (iPhone SE-class) and 360 the most common Android width,
+// where the platform-row flex layout is under the most width pressure.
+const viewports = [
+  { name: "desktop", width: 1440, height: 900 },
+  { name: "mobile", width: 390, height: 844 },
+  { name: "width-360", width: 360, height: 900 },
+  { name: "width-320", width: 320, height: 900 },
+];
 
-const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
-await desktop.goto(baseUrl, { waitUntil: "networkidle" });
-await desktop.screenshot({ path: "scripts/out-desktop.png", fullPage: true });
-
-// Narrow-width sweep: 320 is the smallest common phone viewport (iPhone
-// SE-class), 360 is the most common Android width. Both sit below the 390
-// "mobile" shot above and are where the platform-row flex layout is under
-// the most width pressure.
-for (const width of [320, 360]) {
-  const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 2 });
+for (const { name, width, height } of viewports) {
+  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2 });
   await page.goto(baseUrl, { waitUntil: "networkidle" });
-  await page.screenshot({ path: `scripts/out-width-${width}.png`, fullPage: true });
+  // Stretch the window to the page's height, so the lazy-loaded embeds are
+  // actually on screen and the fixed background covers the whole capture.
+  const fullHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.setViewportSize({ width, height: Math.max(height, fullHeight) });
+  await page.waitForTimeout(3000);
+  await page.screenshot({ path: `scripts/out-${name}.png` });
+
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  console.log(`${name}: ${overflow > 0 ? `FAIL, ${overflow}px sideways scroll` : "OK"}`);
+
+  // Third-party frames can come out blank in the page shot even when they
+  // work, so capture each one on its own too.
+  const frames = await page.locator("iframe:visible").all();
+  for (const [i, frame] of frames.entries()) {
+    await frame.screenshot({ path: `scripts/out-${name}-embed-${i + 1}.png` });
+  }
 }
 
 // InfoTooltip open state, at the 390 mobile width — the tooltip's own

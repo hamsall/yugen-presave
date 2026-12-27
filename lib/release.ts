@@ -28,6 +28,12 @@ export type PlatformLink = {
 };
 
 export type ReleaseConfig = {
+  /**
+   * The pre-save switch. `true` shows the countdown, pre-save buttons and
+   * modal; `false` shows plain listen links. Before turning it on for a new
+   * release, update the date, artwork and each platform's url/embedUrl.
+   */
+  presaveEnabled: boolean;
   /** EP title — "Yūgen" (with the macron on the u; confirmed via the
    *  Spotify for Artists listing, not a stylistic lowercase choice). */
   title: string;
@@ -46,14 +52,12 @@ export type ReleaseConfig = {
 };
 
 export const releaseConfig: ReleaseConfig = {
+  presaveEnabled: false,
   title: "Yūgen",
   artist: "Sam Hall",
-  // 24 Sept 2026, 12:00 GMT+1 — this is the *earliest* release moment,
-  // straight from the Spotify for Artists release page (which carries the
-  // same "earliest it can go live" caveat we surface via <InfoTooltip> next
-  // to the on-page date). Confirmed as correct; the "25 September 2026"
-  // used elsewhere in working-backwards.md was the stale value.
-  releaseDate: "2026-09-24T12:00:00+01:00",
+  // The day distribution finished across all platforms. During the pre-save
+  // we counted down to the earliest moment (24 September) instead.
+  releaseDate: "2026-09-25T00:00:00+01:00",
   coverArtSrc: "/yugen-cover.jpg",
   coverArtAlt: "Cover art for 'Yūgen' by Sam Hall",
   existingSingle: {

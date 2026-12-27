@@ -59,6 +59,15 @@ const ring = await cta.evaluate((el) => getComputedStyle(el).boxShadow);
 console.log("\nCTA focus ring (box-shadow):", ring);
 console.log(ring !== "none" ? "OK — focus ring renders." : "FAIL — no visible focus ring.");
 
+// Focus every link in turn: the tab-order loop above gets stuck inside the
+// Spotify embed before it reaches the links further down.
+console.log("\n--- Focus ring on every link ---");
+for (const link of await page.locator("main a").all()) {
+  await link.focus();
+  const hasRing = await link.evaluate((el) => getComputedStyle(el).boxShadow !== "none");
+  console.log(`  ${hasRing ? "OK  " : "FAIL"} ${(await link.textContent())?.trim()}`);
+}
+
 // Reduced-motion check: our global CSS should collapse transitions to ~0.
 const reducedPage = await browser.newPage();
 await reducedPage.emulateMedia({ reducedMotion: "reduce" });

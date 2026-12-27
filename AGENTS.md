@@ -6,11 +6,17 @@ This file is the repo-level brief for any coding agent (or human) working in thi
 
 ---
 
-## What this is
+## What this is now (27 Dec 2026)
 
-A single-page, single-purpose pre-save/pre-add landing page for Sam Hall's debut EP *Yūgen*, releasing **24 September 2026**. Lives at `music.scmhall.blog`. This is also the seed of a larger portfolio rebuild (scmhall.blog is replacing hamsall.blog) — but v1 scope is this one page, done well, shipped fast. Do not let "the bigger site" scope-creep into this build.
+Sam Hall's music page at `music.scmhall.blog`: the latest release, shows, socials, merch and the mailing list. **Goal: more streams and more followers.** Where anything further down disagrees with this section, this section wins; the rest is the record of the v1 pre-save build.
 
-**The one thing this page has to do:** let a listener who already wants to say yes commit to hearing the album on day one, in one tap, on whichever platform they already use — with zero remembered follow-up required. Every design and engineering decision should be checked against that sentence.
+- **Content** lives in `lib/release.ts` (the release) and `lib/site.ts` (everything else). Components only display it.
+- **Pre-save switch:** `releaseConfig.presaveEnabled`. It's `false` until there's new music. The countdown, modal and tooltip are kept for then. Before turning it on, update the date, artwork and each platform's `url` / `embedUrl`. The last campaign was `https://show.co/V0zocXS`.
+- **Release date** shown is 25 September 2026, when distribution finished. The pre-save counted down to the earliest moment, 24 September.
+- **Mailing list** is Substack's embed (Sam's Scribbles). New subscribers get all sections; they can't choose at signup. This site never collects emails.
+- **Merch** is hidden until there's something to list. **YouTube** shows "Coming soon" until there's a channel.
+- **One repo per subdomain:** `music.` (this one), `design.` (portfolio, currently forwards to hamsall.blog), `writing.` and `tea.` (coming soon). The front page at `scmhall.blog` is the `scmhall-home` repo.
+- No writing links here: that's `writing.`'s job.
 
 ---
 
@@ -21,7 +27,7 @@ A single-page, single-purpose pre-save/pre-add landing page for Sam Hall's debut
 - **Vercel** for hosting/deploy
 - Minimal dependencies. Reach for a library only when hand-rolling it would cost real time or accessibility correctness (e.g. do write a custom countdown hook; don't hand-roll date-math edge cases badly — use a small, well-tested date utility if the manual version gets hairy).
 
-## Non-negotiables (from the working-backwards doc — don't relitigate these mid-build)
+## v1 pre-save rules (historical, superseded by "What this is now")
 
 - No email capture, no merch, no multi-page nav, no CMS, no account system. One route. One job.
 - Every pre-save/pre-add identifier (Spotify URI, Apple Music link, Amazon link) may be **unknown at build time**. The page must ship and look complete with any subset of these missing — see "Handling pending platform links" below.
@@ -125,15 +131,6 @@ This means: when the Spotify URI or Apple pre-add link finally lands, it's a one
 ## Open questions still tracked in the working-backwards doc
 
 See `./working-backwards.md` for: Spotify URI status, Apple/Amazon eligibility, exact palette hex values, embed-vs-custom-player decision (already leaning embed). Don't duplicate that tracking here — update it there.
-
-## Post-release update (27 Dec 2026)
-
-The EP is out, so this page is now a "listen" page. Where this section disagrees with the pre-release notes above or below, this section wins.
-
-- No countdown, pre-save modal or release-time tooltip is rendered. `CountdownAndPlatforms`, `PreSaveModal` and `InfoTooltip` are kept, unused, for a future release.
-- Spotify, Apple Music, YouTube Music and Amazon Music link straight to the EP. The old Show.co campaign was `https://show.co/V0zocXS`.
-- `scripts/screenshot.mjs` and `scripts/a11y.mjs` run the tooltip and modal checks only when those are on the page.
-- Planned: once the new home page is live at `scmhall.blog`, redirect `music.scmhall.blog` to it.
 
 ## Status as of this build (12 Sept 2026)
 

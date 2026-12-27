@@ -1,26 +1,31 @@
 import Image from "next/image";
 import { formatReleaseDate } from "@/lib/formatReleaseDate";
 import { releaseConfig } from "@/lib/release";
+import { CountdownAndPlatforms } from "./CountdownAndPlatforms";
 import { EmbeddedSingle } from "./EmbeddedSingle";
+import { InfoTooltip } from "./InfoTooltip";
 import { PlatformSaveList } from "./PlatformSaveList";
 
 /**
- * The whole floating light card from the moodboard: cover art, platform
- * links and embedded single.
- *
- * Post-release, so there's no countdown: rendering the list straight from
- * here means the static HTML already says "Listen", with no flash of
- * pre-release state before JavaScript loads. For a future pre-save, swap
- * <PlatformSaveList> back to <CountdownAndPlatforms>.
+ * The floating light card from the moodboard: cover art, platform links and
+ * embedded single. `releaseConfig.presaveEnabled` switches it between the
+ * pre-save countdown and plain listen links.
  */
 export function CoverArtCard() {
-  const { title, artist, releaseDate, coverArtSrc, coverArtAlt, existingSingle, platforms } =
-    releaseConfig;
+  const {
+    presaveEnabled,
+    title,
+    releaseDate,
+    coverArtSrc,
+    coverArtAlt,
+    existingSingle,
+    platforms,
+  } = releaseConfig;
 
   return (
     <section
       aria-labelledby="release-title"
-      className="w-full max-w-sm rounded-3xl bg-card p-5 shadow-2xl shadow-black/50 sm:max-w-md sm:p-7"
+      className="w-full rounded-3xl bg-card p-5 shadow-2xl shadow-black/50 sm:p-7"
     >
       <div className="overflow-hidden rounded-2xl bg-card-muted">
         <Image
@@ -35,17 +40,30 @@ export function CoverArtCard() {
       </div>
 
       <div className="mt-5 text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-card-faint">{artist}</p>
-        <h1 id="release-title" className="mt-1 text-3xl font-semibold tracking-tight text-card-ink">
+        <h2 id="release-title" className="text-3xl font-semibold tracking-tight text-card-ink">
           {title}
-        </h1>
-        <p className="mt-1 text-sm font-medium text-accent-deep">
-          Released {formatReleaseDate(releaseDate)}
+        </h2>
+        <p className="mt-1 flex items-center justify-center gap-1.5 text-sm font-medium text-accent-deep">
+          <span>
+            {presaveEnabled ? "Available" : "Released"} {formatReleaseDate(releaseDate)}
+          </span>
+          {presaveEnabled && (
+            <InfoTooltip label="Why the exact time might shift">
+              This is the earliest {title} can go live anywhere. If the countdown hits zero and
+              it&rsquo;s not showing up for you yet, it should be there very soon.
+            </InfoTooltip>
+          )}
         </p>
       </div>
 
       <div className="mt-6">
-        <PlatformSaveList platforms={platforms} isReleased />
+        {presaveEnabled ? (
+          <CountdownAndPlatforms releaseDate={releaseDate} title={title} platforms={platforms} />
+        ) : (
+          // Rendered on the server, so there's no flash of countdown before
+          // JavaScript loads.
+          <PlatformSaveList platforms={platforms} isReleased />
+        )}
       </div>
 
       <div className="mt-6">
