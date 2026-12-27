@@ -126,6 +126,15 @@ This means: when the Spotify URI or Apple pre-add link finally lands, it's a one
 
 See `./working-backwards.md` for: Spotify URI status, Apple/Amazon eligibility, exact palette hex values, embed-vs-custom-player decision (already leaning embed). Don't duplicate that tracking here — update it there.
 
+## Post-release update (27 Dec 2026)
+
+The EP is out, so this page is now a "listen" page. Where this section disagrees with the pre-release notes above or below, this section wins.
+
+- No countdown, pre-save modal or release-time tooltip is rendered. `CountdownAndPlatforms`, `PreSaveModal` and `InfoTooltip` are kept, unused, for a future release.
+- Spotify, Apple Music, YouTube Music and Amazon Music link straight to the EP. The old Show.co campaign was `https://show.co/V0zocXS`.
+- `scripts/screenshot.mjs` and `scripts/a11y.mjs` may still expect the pre-release tooltip and modal.
+- Planned: once the new home page is live at `scmhall.blog`, redirect `music.scmhall.blog` to it.
+
 ## Status as of this build (12 Sept 2026)
 
 - **Title:** it's **Yūgen** (capital Y, macron on the u), not "yugen" — confirmed via the Spotify for Artists listing. Not a stylistic lowercase choice; earlier drafts of this doc and the code had it wrong. `lib/release.ts` is the only place the display title should ever be hardcoded.

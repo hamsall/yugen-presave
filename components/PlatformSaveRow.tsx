@@ -6,11 +6,13 @@ import { AmazonMusicIcon } from "./icons/AmazonMusicIcon";
 import { AppleMusicIcon } from "./icons/AppleMusicIcon";
 import { PreSaveModal } from "./PreSaveModal";
 import { SpotifyIcon } from "./icons/SpotifyIcon";
+import { YouTubeMusicIcon } from "./icons/YouTubeMusicIcon";
 
 const ICONS: Record<PlatformLink["platform"], ComponentType<{ className?: string }>> = {
   spotify: SpotifyIcon,
   "apple-music": AppleMusicIcon,
   "amazon-music": AmazonMusicIcon,
+  "youtube-music": YouTubeMusicIcon,
 };
 
 type PlatformSaveRowProps = {

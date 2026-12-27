@@ -9,7 +9,7 @@
  * value below (what's confirmed vs. still pending).
  */
 
-export type Platform = "spotify" | "apple-music" | "amazon-music";
+export type Platform = "spotify" | "apple-music" | "amazon-music" | "youtube-music";
 
 export type PlatformLink = {
   platform: Platform;
@@ -65,28 +65,27 @@ export const releaseConfig: ReleaseConfig = {
     spotifyEmbedUrl: "https://open.spotify.com/embed/track/5Y6S5ckQMKrSpAOMfgBtKR",
   },
   platforms: [
+    // Direct store links now the EP is out. The Show.co pre-save campaign
+    // that lived here before release is recorded in AGENTS.md.
     {
       platform: "spotify",
       label: "Spotify",
-      // Resolved via CD Baby's built-in Show.co pre-save tool (not a
-      // direct Spotify link — Spotify has no native pre-save prompt; see
-      // "Spotify EP pre-save" in AGENTS.md's Status section for why). `url`
-      // is the published campaign's plain minisite link (real navigation
-      // fallback + "open directly" escape hatch in the modal); `embedUrl`
-      // is Show.co's own <iframe> widget, shown in an in-page modal so the
-      // OAuth hand-off never has to leave the site.
-      url: "https://show.co/V0zocXS",
-      embedUrl: "https://show.co/social-unlock/6vOQincoMRB8X34NggtZTQ/widget",
+      url: "https://open.spotify.com/album/0oDjObLTKHWZuBRAnQ2enA",
     },
     {
       platform: "apple-music",
       label: "Apple Music",
-      url: null,
+      url: "https://music.apple.com/gb/album/y%C5%ABgen-ep/6810440796",
+    },
+    {
+      platform: "youtube-music",
+      label: "YouTube Music",
+      url: "https://music.youtube.com/playlist?list=OLAK5uy_mvoLtxpbhiuLWH1mFsUhPdQcXRYkQ5gLU",
     },
     {
       platform: "amazon-music",
       label: "Amazon Music",
-      url: null,
+      url: "https://music.amazon.com/albums/B0HJ9QMDD5",
     },
   ],
 };

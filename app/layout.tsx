@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { formatReleaseDate } from "@/lib/formatReleaseDate";
 import { releaseConfig } from "@/lib/release";
 import "./globals.css";
 
@@ -13,9 +12,7 @@ const inter = Inter({
 });
 
 const pageTitle = `${releaseConfig.title} — ${releaseConfig.artist}`;
-const description = `${releaseConfig.artist}'s debut EP "${releaseConfig.title}" is out ${formatReleaseDate(
-  releaseConfig.releaseDate,
-)}. Pre-save it now so it shows up in your library automatically on release day — no account, no email, one tap.`;
+const description = `${releaseConfig.artist}'s debut EP "${releaseConfig.title}" is out now. Listen on Spotify, Apple Music, YouTube Music or Amazon Music.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://music.scmhall.blog"),

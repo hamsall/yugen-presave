@@ -8,7 +8,7 @@ type PlatformSaveListProps = {
 
 export function PlatformSaveList({ platforms, isReleased }: PlatformSaveListProps) {
   return (
-    <ul className="flex flex-col gap-2" aria-label="Pre-save links, one per platform">
+    <ul className="flex flex-col gap-2" aria-label={isReleased ? "Listen, one link per platform" : "Pre-save links, one per platform"}>
       {platforms.map((link) => (
         <PlatformSaveRow key={link.platform} link={link} isReleased={isReleased} />
       ))}
