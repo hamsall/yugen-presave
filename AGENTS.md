@@ -132,7 +132,7 @@ The EP is out, so this page is now a "listen" page. Where this section disagrees
 
 - No countdown, pre-save modal or release-time tooltip is rendered. `CountdownAndPlatforms`, `PreSaveModal` and `InfoTooltip` are kept, unused, for a future release.
 - Spotify, Apple Music, YouTube Music and Amazon Music link straight to the EP. The old Show.co campaign was `https://show.co/V0zocXS`.
-- `scripts/screenshot.mjs` and `scripts/a11y.mjs` may still expect the pre-release tooltip and modal.
+- `scripts/screenshot.mjs` and `scripts/a11y.mjs` run the tooltip and modal checks only when those are on the page.
 - Planned: once the new home page is live at `scmhall.blog`, redirect `music.scmhall.blog` to it.
 
 ## Status as of this build (12 Sept 2026)

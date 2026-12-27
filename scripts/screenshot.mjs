@@ -44,8 +44,12 @@ const tooltipPage = await browser.newPage({
   deviceScaleFactor: 2,
 });
 await tooltipPage.goto(baseUrl, { waitUntil: "networkidle" });
-await tooltipPage.getByRole("button", { name: /why the exact time/i }).click();
-await tooltipPage.screenshot({ path: "scripts/out-tooltip-open.png", fullPage: true });
+// Pre-release only: the tooltip isn't rendered once the EP is out.
+const tooltipButton = tooltipPage.getByRole("button", { name: /why the exact time/i });
+if (await tooltipButton.count()) {
+  await tooltipButton.click();
+  await tooltipPage.screenshot({ path: "scripts/out-tooltip-open.png", fullPage: true });
+}
 
 // PreSaveModal open state — checks the glassmorphism backdrop blur and the
 // dialog's centering (Tailwind's preflight zeroes the margin the browser
@@ -56,14 +60,15 @@ const modalPage = await browser.newPage({
   deviceScaleFactor: 2,
 });
 await modalPage.goto(baseUrl, { waitUntil: "networkidle" });
-await modalPage.getByRole("button", { name: /pre-save spotify/i }).click();
-// Show.co's widget loads inside the iframe on its own schedule (out of our
-// control) — give it a bit longer than our own UI needs so the shot
-// consistently shows real content rather than a mid-load blank frame.
-await modalPage.waitForTimeout(1200);
-await modalPage.screenshot({ path: "scripts/out-modal-open.png" });
+const preSaveButton = modalPage.getByRole("button", { name: /pre-save spotify/i });
+if (await preSaveButton.count()) {
+  await preSaveButton.click();
+  // Show.co's widget loads inside the iframe on its own schedule (out of our
+  // control) — give it a bit longer than our own UI needs so the shot
+  // consistently shows real content rather than a mid-load blank frame.
+  await modalPage.waitForTimeout(1200);
+  await modalPage.screenshot({ path: "scripts/out-modal-open.png" });
+}
 
 await browser.close();
-console.log(
-  "Saved scripts/out-mobile.png, scripts/out-desktop.png, scripts/out-width-{320,360}.png, out-tooltip-open.png, and out-modal-open.png",
-);
+console.log("Saved screenshots to scripts/out-*.png");
