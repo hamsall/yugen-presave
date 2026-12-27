@@ -17,10 +17,11 @@ export default function Home() {
         <p className="mt-2 text-sm text-mist">{profile.tagline}</p>
       </header>
 
+      {/* Upcoming gigs lead. With none listed, this renders nothing and the release is back on top. */}
+      <Shows shows={shows} />
       <Section heading={releaseConfig.presaveEnabled ? "Pre-save the EP" : "Out now"}>
         <CoverArtCard />
       </Section>
-      <Shows shows={shows} />
       <LinkList heading="Follow" links={socials} />
       <LinkList heading="Merch" links={merch} />
       <SubstackSignup />

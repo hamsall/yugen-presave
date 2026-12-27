@@ -9,7 +9,16 @@ export function SubstackSignup() {
   return (
     <Section heading="Mailing list">
       <p className="mb-3 text-center text-sm text-mist">
-        New subscribers get music, writing, design and tea. You can switch any of them off later.
+        New subscribers get music and writing in their newsletter. Head to{" "}
+        <a
+          href={substackUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-sm text-accent-bright underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright"
+        >
+          scmhall.substack.com
+        </a>{" "}
+        for the rest!
       </p>
       <div className="overflow-hidden rounded-2xl bg-white">
         <iframe

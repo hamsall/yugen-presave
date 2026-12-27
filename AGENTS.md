@@ -13,7 +13,7 @@ Sam Hall's music page at `music.scmhall.blog`: the latest release, shows, social
 - **Content** lives in `lib/release.ts` (the release) and `lib/site.ts` (everything else). Components only display it.
 - **Pre-save switch:** `releaseConfig.presaveEnabled`. It's `false` until there's new music. The countdown, modal and tooltip are kept for then. Before turning it on, update the date, artwork and each platform's `url` / `embedUrl`. The last campaign was `https://show.co/V0zocXS`.
 - **Release date** shown is 25 September 2026, when distribution finished. The pre-save counted down to the earliest moment, 24 September.
-- **Mailing list** is Substack's embed (Sam's Scribbles). New subscribers get all sections; they can't choose at signup. This site never collects emails.
+- **Mailing list** is Substack's embed (Sam's Scribbles). New subscribers get music and writing by default (set in the Substack dashboard) and can add the other sections there; if that setting changes, update the signup copy. This site never collects emails.
 - **Merch** is hidden until there's something to list. **YouTube** shows "Coming soon" until there's a channel.
 - **One repo per subdomain:** `music.` (this one), `design.` (portfolio, currently forwards to hamsall.blog), `writing.` and `tea.` (coming soon). The front page at `scmhall.blog` is the `scmhall-home` repo.
 - No writing links here: that's `writing.`'s job.
